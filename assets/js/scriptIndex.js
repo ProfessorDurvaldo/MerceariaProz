@@ -1,6 +1,5 @@
 const produtos = JSON.parse(localStorage.getItem("Produtos")) || []
 const lista = document.getElementById("lista-produtos")
-const escapar = valor => String(valor).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c])
 const moeda = valor => Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
 
 // Escreve na tela => componente
@@ -10,8 +9,8 @@ function escreveNaTela(produtos) {
             <article class="card product-card">
                 <div class="product-icon" aria-hidden="true">M</div>
                 <div class="card-body">
-                    <span class="badge rounded-pill category-badge mb-3">${escapar(produto.categoria)}</span>
-                    <h2 class="h5 fw-bold mb-3">${escapar(produto.nome)}</h2>
+                    <span class="badge rounded-pill category-badge mb-3">${produto.categoria}</span>
+                    <h2 class="h5 fw-bold mb-3">${produto.nome}</h2>
                     <p class="product-price mb-0">${moeda(produto.preco)}</p>
                 </div>
             </article>

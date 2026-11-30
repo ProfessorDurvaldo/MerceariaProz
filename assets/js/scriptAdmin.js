@@ -26,8 +26,16 @@ formCadastro.onsubmit = event => {
         preco: Number(document.getElementById("preco").value),
         categoria: document.getElementById("categoria").value.trim()
     }
-    if (indiceEditando !== null) produtosLocalStorage[indiceEditando] = produto
-    else produtosLocalStorage.push(produto)
+
+    if (indiceEditando !== null) {
+        const produtoAtual = produtosLocalStorage[indiceEditando]
+        produto.id = produtoAtual.id
+        produtosLocalStorage[indiceEditando] = produto
+    } else {
+        produto.id = Date.now()
+        produtosLocalStorage.push(produto)
+    } 
+
     localStorage.setItem("Produtos", JSON.stringify(produtosLocalStorage))
     indiceEditando = null
     formCadastro.reset()
