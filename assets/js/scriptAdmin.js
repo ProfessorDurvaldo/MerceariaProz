@@ -34,7 +34,7 @@ formCadastro.onsubmit = event => {
     } else {
         produto.id = Date.now()
         produtosLocalStorage.push(produto)
-    } 
+    }
 
     localStorage.setItem("Produtos", JSON.stringify(produtosLocalStorage))
     indiceEditando = null
