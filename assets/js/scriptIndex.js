@@ -74,6 +74,35 @@ function adicionarAoCarrinho(id) {
     desenhaCarrinho()
 }
 
+function retirarDoCarrinho(id) {
+    const index = carrinho.findIndex(item => item.id == id)
+    const item = carrinho[index]
+
+    if (item.quantidade > 1) {
+        item.quantidade--
+    } else {
+        carrinho.splice(index, 1)
+    }
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
+
+function apagarDoCarrinho(id) {
+    const index = carrinho.findIndex(item => item.id == id)
+
+    carrinho.splice(index, 1)
+
+    localStorage.setItem("carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
+
+function limparCarrinho() {
+    carrinho.length = 0
+    localStorage.setItem("carrinho", JSON.stringify(carrinho))
+    desenhaCarrinho()
+}
+
 function desenhaCarrinho() {
     let linhas = ""
     let unidades = 0
@@ -90,7 +119,8 @@ function desenhaCarrinho() {
                 <strong>${item.nome}</strong>
                 <div>${item.quantidade} x ${moeda(item.preco)}</div>
                 <button class="btn btn-sm btn-outline-success" onclick="adicionarAoCarrinho(${item.id})">+</button>
-                <button class="btn btn-sm btn-outline-secondary onclick="retirarDoCarrinho(${item.id})">-</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="retirarDoCarrinho(${item.id})">-</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="apagarDoCarrinho(${item.id})">X</button>
             </div>
         `
     }
