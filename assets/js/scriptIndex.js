@@ -89,6 +89,8 @@ function desenhaCarrinho() {
             <div>
                 <strong>${item.nome}</strong>
                 <div>${item.quantidade} x ${moeda(item.preco)}</div>
+                <button class="btn btn-sm btn-outline-success" onclick="adicionarAoCarrinho(${item.id})">+</button>
+                <button class="btn btn-sm btn-outline-secondary onclick="retirarDoCarrinho(${item.id})">-</button>
             </div>
         `
     }

@@ -19,3 +19,18 @@ h1 { color: var(--verde-escuro); }
 .table tbody td { padding: 1rem; }
 .empty-state { padding: 3rem 1rem; border: 2px dashed #d6e5d8; border-radius: 18px; text-align: center; color: #66786b; background: white; }
 @media (max-width: 576px) { .display-6 { font-size: 1.9rem; } .table tbody td, .table thead th { padding: .75rem; } }
+
+#meu-carrinho {
+    position: fixed;
+    top: 0rem;
+    right: 0rem;
+    width: min(320px, calc(100% - 2rem));
+    height: 100dvh;
+    overflow-y: auto;
+    z-index: 9999;
+
+    padding: 1rem;
+    background: white;
+    border: 1px solid #e6ede5;
+    box-shadow: 0 8px 24px #0002;
+}
