@@ -8,10 +8,13 @@
   <link href="assets/css/estilo.css" rel="stylesheet">
 </head>
 <body>
-  <header class="site-header"><nav class="container navbar py-3">
-    <a class="navbar-brand text-white fw-bold" href="index.html"><span class="brand-mark">M</span> Mercado Proz</a>
-    <a class="btn btn-outline-light btn-sm ms-auto" href="admin.html">Administrar produtos</a>
-  </nav></header>
+  <header class="site-header">
+      <nav class="container navbar py-3">
+        <a class="navbar-brand text-white fw-bold" href="index.html"><span class="brand-mark">M</span> Mercado Proz</a>
+        <a id="btn-carrinho" class="btn btn-outline-light btn-sm"> Carrinho (<span id="contador-carrinho">0</span>)</a>
+        <a class="btn btn-outline-light btn-sm ms-auto" href="admin.html">Administrar produtos</a>
+      </nav>
+  </header>
   <main class="container py-5">
     <div class="mb-4"><span class="eyebrow">QUALIDADE E ECONOMIA</span><h1 class="display-6 fw-bold">Nosso catálogo</h1><p class="text-secondary">Confira os produtos disponíveis no nosso mercado.</p></div>
     
@@ -23,13 +26,14 @@
     </div>
 
     <div id="lista-produtos" class="row g-4" aria-live="polite"></div>
+    
+    <aside id="meu-carrinho" hidden>
+      <h2>Meu Carrinho</h2>
+      <div id="itens-carrinho"></div>
+      <p>Total: <strong id="total-carrinho"></strong></p>
+    </aside>
   </main>
 
-  <aside id="meu-carrinho">
-    <h2>Meu Carrinho</h2>
-    <div id="itens-carrinho"></div>
-    <p>Total: R$ <strong id="total-carrinho"></strong></p>
-  </aside>
 
   <footer class="container pb-4 text-center text-secondary small">Mercado Proz · Projeto de aprendizagem</footer>
   <script src="assets/js/scriptIndex.js"></script>

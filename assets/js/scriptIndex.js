@@ -94,6 +94,14 @@ function desenhaCarrinho() {
     }
 
     document.getElementById("itens-carrinho").innerHTML = linhas
-    
+    document.getElementById("contador-carrinho").innerHTML = unidades
+    document.getElementById("total-carrinho").innerHTML = moeda(totalCentavos / 100)
 }
 desenhaCarrinho()
+
+const btnCarrinho = document.getElementById("btn-carrinho")
+const carrinhoLateral = document.getElementById("meu-carrinho")
+
+btnCarrinho.addEventListener("click", () => {
+    carrinhoLateral.hidden = !carrinhoLateral.hidden
+})
