@@ -1,6 +1,7 @@
 const produtos = JSON.parse(localStorage.getItem("Produtos")) || []
 const lista = document.getElementById("lista-produtos")
 const moeda = valor => Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+const favoritos = JSON.parse(localStorage.getItem("Favoritos")) || []
 
 // Escreve na tela => componente
 function escreveNaTela(produtos) {
@@ -14,11 +15,27 @@ function escreveNaTela(produtos) {
                     <p class="product-price mb-0">${moeda(produto.preco)}</p>
                 </div>
                 <button class="btn btn-brand m-2" onclick="adicionarAoCarrinho(${produto.id})" >Adicionar ao Carrinho</button>
+                <button class="btn btn-brand m-2" onclick="adicionarAosFavoritos(${produto.id})" >Adicionar aos Favoritos ${favoritos.includes(produto.id) ? "❤️" : "🤍"}</button>
             </article>
         </div>
     `).join("") : '<div class="col-12"><div class="empty-state">Nenhum produto cadastrado ainda.</div></div>'
 }
 escreveNaTela(produtos)
+
+function adicionarAosFavoritos(id) {
+    const index = favoritos.findIndex(itemID => itemID == id)
+
+    if (index == -1) {
+        // não tem tenho que colocoar
+        favoritos.push(id)
+    } else {
+        // ja tem, tenho que retirar
+        favoritos.splice(index, 1)
+    }
+
+    escreveNaTela(produtos)
+    localStorage.setItem("Favoritos", JSON.stringify(favoritos))
+}
 
 // passo 1 pegar o select do html
 const filtroCategoria = document.getElementById("filtroCategoria")
@@ -38,6 +55,8 @@ filtroCategoria.addEventListener("change", () =>{
 
     if (categoriaSelecionada == "Todas") {
         produtosFiltrados = produtos
+    } else if (categoriaSelecionada == "Favoritos") {
+        produtosFiltrados = produtos.filter(produto => favoritos.includes(produto.id))
     } else {
         produtosFiltrados = produtos.filter((produto) => 
             produto.categoria == categoriaSelecionada
