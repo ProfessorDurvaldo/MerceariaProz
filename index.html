@@ -12,6 +12,7 @@
       <nav class="container navbar py-3">
         <a class="navbar-brand text-white fw-bold" href="index.html"><span class="brand-mark">M</span> Mercado Proz</a>
         <a id="btn-carrinho" class="btn btn-outline-light btn-sm"> Carrinho (<span id="contador-carrinho">0</span>)</a>
+        <a class="btn btn-outline-light btn-sm" onclick="mostrarHistorico()"> Minhas Compras</a>
         <a class="btn btn-outline-light btn-sm ms-auto" href="admin.html">Administrar produtos</a>
       </nav>
   </header>
@@ -33,6 +34,12 @@
       <button class="btn btn-sm btn-outline-danger" onclick="limparCarrinho()">Limpar carrinho</button>
       <div id="itens-carrinho"></div>
       <p>Total: <strong id="total-carrinho"></strong></p>
+      <button class="btn btn-success" onclick="finalizarCompra()">Finalizar compra</button>
+    </aside>
+
+    <aside id="meu-historico">
+      <h2>Minhas Compras</h2>
+      <div id="lista-compras"></div>
     </aside>
   </main>
 

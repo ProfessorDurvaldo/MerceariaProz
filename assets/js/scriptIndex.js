@@ -2,6 +2,22 @@ const produtos = JSON.parse(localStorage.getItem("Produtos")) || []
 const lista = document.getElementById("lista-produtos")
 const moeda = valor => Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
 const favoritos = JSON.parse(localStorage.getItem("Favoritos")) || []
+const compras = JSON.parse(localStorage.getItem("compras")) || []
+
+// Criar uma função que finaliza a compra
+function finalizarCompra() {
+    
+    const compra = {
+        id: Date.now(),
+        data: new Date().toLocaleString("pt-BR"),
+        itens: [...carrinho],
+        total: carrinho.reduce((soma, item) => soma + item.preco * item.quantidade, 0)
+    }
+
+    compras.push(compra)
+    localStorage.setItem("compras", JSON.stringify(compras))
+    limparCarrinho()
+}
 
 // Escreve na tela => componente
 function escreveNaTela(produtos) {
@@ -149,6 +165,24 @@ function desenhaCarrinho() {
     document.getElementById("total-carrinho").innerHTML = moeda(totalCentavos / 100)
 }
 desenhaCarrinho()
+
+function desenhaHistorico() {
+    let linhas = ""
+    for (let index = 0; index < compras.length; index++) {
+        const compra = compras[index];
+        linhas += `
+            <div class="card my-3 p-3">
+                <h5>Compra #${compra.id}</h5>
+                <small>${compra.data}</small>
+                <strong>Total ${moeda(compra.total)}</strong>
+            </div>
+        `
+    }
+
+    document.getElementById("lista-compras").innerHTML = linhas || "Nenhuma compra Realizada"
+}
+desenhaHistorico()
+
 
 const btnCarrinho = document.getElementById("btn-carrinho")
 const carrinhoLateral = document.getElementById("meu-carrinho")
