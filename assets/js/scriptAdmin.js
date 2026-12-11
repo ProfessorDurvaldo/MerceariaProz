@@ -24,7 +24,13 @@ formCadastro.onsubmit = event => {
     const produto = {
         nome: document.getElementById("nome").value.trim(),
         preco: Number(document.getElementById("preco").value),
-        categoria: document.getElementById("categoria").value.trim()
+        categoria: document.getElementById("categoria").value.trim(),
+        promocao: Number(document.getElementById("promocao").value)
+    }
+
+    if (produto.promocao > 0 && produto.promocao >= produto.preco) {
+        alert("Preço Promocional Invalido!")
+        return
     }
 
     if (indiceEditando !== null) {
@@ -53,6 +59,7 @@ function editarProduto(index) {
     const produto = produtosLocalStorage[index]
     document.getElementById("nome").value = produto.nome
     document.getElementById("preco").value = produto.preco
+    document.getElementById("promocao").value = produto.promocao || ""
     document.getElementById("categoria").value = produto.categoria
     indiceEditando = index
     formCadastro.scrollIntoView({ behavior: "smooth", block: "center" })
