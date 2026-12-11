@@ -28,7 +28,14 @@ function escreveNaTela(produtos) {
                 <div class="card-body">
                     <span class="badge rounded-pill category-badge mb-3">${produto.categoria}</span>
                     <h2 class="h5 fw-bold mb-3">${produto.nome}</h2>
-                    <p class="product-price mb-0">${moeda(produto.preco)}</p>
+                    ${produto.promocao ? 
+                        `
+                            <del>${moeda(produto.preco)}</del>
+                            <h4>${moeda(produto.promocao)}</h4>
+                            <span class="badge bg-success">Oferta</span>
+                        ` : 
+                        `<p class="product-price mb-0">${moeda(produto.preco)}</p>`
+                    } 
                 </div>
                 <button class="btn btn-brand m-2" onclick="adicionarAoCarrinho(${produto.id})" >Adicionar ao Carrinho</button>
                 <button class="btn btn-brand m-2" onclick="adicionarAosFavoritos(${produto.id})" >Adicionar aos Favoritos ${favoritos.includes(produto.id) ? "❤️" : "🤍"}</button>
