@@ -94,9 +94,23 @@ const carrinho = JSON.parse(localStorage.getItem("carrinho")) || []
 function adicionarAoCarrinho(id) {
     // 1 - Pegar o produto da lista principal
     const produto = produtos.find(produto => produto.id === id)
-    console.log(produto)
     // 2 - Verificar se ja tem no carrinho
     const item = carrinho.find(produto => produto.id == id)
+
+    // Primeira solução, usando if e else
+    // let valorFinal = 0
+    // if (produto.promocao > 0) {
+    //     valorFinal = produto.promocao
+    // } else {
+    //     valorFinal = produto.preco
+    // }
+
+    // Segunda solução usando um ternario
+    // let valorFinal = produto.promocao > 0 ? produto.promocao : produto.preco
+    
+    // Terceira solução usando um ternario
+    let valorFinal = produto.promocao || produto.preco
+
     if(item) {
         // Se tiver aumenta a quantidade
         item.quantidade++
@@ -105,7 +119,7 @@ function adicionarAoCarrinho(id) {
         carrinho.push({
             id: produto.id,
             nome: produto.nome,
-            preco: produto.preco,
+            preco: valorFinal,
             quantidade: 1
         })
     }
