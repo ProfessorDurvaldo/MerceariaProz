@@ -80,6 +80,8 @@ filtroCategoria.addEventListener("change", () =>{
         produtosFiltrados = produtos
     } else if (categoriaSelecionada == "Favoritos") {
         produtosFiltrados = produtos.filter(produto => favoritos.includes(produto.id))
+    } else if (categoriaSelecionada == "Promocao") {
+        produtosFiltrados = produtos.filter(produto => produto.promocao)
     } else {
         produtosFiltrados = produtos.filter((produto) => 
             produto.categoria == categoriaSelecionada
